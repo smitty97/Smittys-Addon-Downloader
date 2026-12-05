@@ -27,7 +27,7 @@ folder for you. Updates go where the old version is.
 - Updates go where the old version lives, without asking.
 - Old versions go to the Recycle Bin, so the sim never loads both.
 - Handles version numbers in folder names: replace the old one or keep both.
-- Scans your library once, so existing addons update in place.
+- Scans your library so existing addons update in place.
 - Works with Addons Linker and can make Community links.
 - Hovering a link shows whether you have that addon and where.
 - Built-in ad blocker, kept logins and addon-site bookmarks.
@@ -57,8 +57,8 @@ folder for you. Updates go where the old version is.
    - into one or more Addons Linker library folders.
 2. Your addon folders are scanned, and every addon found is remembered with its folder.
    From now on, an update of one of them is installed into the same place.
-3. Sign in to flightsim.to / Hangar Addons in the browser and download as usual.
-   The first bookmark is flightsim.to's list of your downloads that have updates.
+3. Sign in to your addon's download site in the browser and download as usual.
+   Example bookmarks to flightsim.to and Hangar Addons go right to your downloads that have updates.
 
 A new addon opens a small window asking where to put it (a suggestion is filled in).
 An update of an addon you already have goes straight back to its folder.
