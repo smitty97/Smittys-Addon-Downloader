@@ -92,7 +92,7 @@ An update of an addon you already have goes straight back to its folder.
 
 ### Flight plans
 
-- A `.pln` file is moved into the **Flight plans** folder (set in Settings). Nothing else.
+- A `.pln` or Little Navmap `.lnmpln` file is moved into the **Flight plans** folder (set in Settings). Nothing else.
 - A download with flight plans inside (a tour with its plans and a PDF, say): you're asked
   whether to copy that folder into the flight plans folder or one of its subfolders, under a
   name you can change.
@@ -102,7 +102,7 @@ An update of an addon you already have goes straight back to its folder.
 
 ## Flight plans window
 
-**Library > Flight plans** (Ctrl+Shift+F, or the globe button next to Library) lists every plan
+**Library > Flight plans** (Ctrl+Shift+F, or the globe button next to Library) lists every plan (`.pln`, and Little Navmap `.lnmpln` unless a `.pln` of the same name is beside it)
 in the flight plans folder and its subfolders, and draws them on a world map (the map needs
 internet). The map opens where you left it.
 
