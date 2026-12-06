@@ -63,7 +63,7 @@ folder for you. Updates go where the old version is.
    |---|---|
    | **Community folders** | Where your addons go: straight into the Community folder of MSFS 2020 or 2024 (found automatically), or into one or more Addons Linker library folders. |
    | **Download folders** | The download folder, the **Installers & tools** folder and the **Flight plans** folder, and what happens to old versions and downloaded files. |
-   | **Browser** | Home page, ad blocker, where the app's own links open, and the theme. |
+   | **Browser** | Home page, ad blocker, where the app's own links open, the theme, and SimConnect (your aircraft on the flight plans map). |
 2. Your addon folders are scanned, and every addon found is remembered with its folder.
    From now on, an update of one of them is installed into the same place.
 3. Sign in to your addon's download site in the browser and download as usual.
@@ -209,7 +209,8 @@ Right-click a folder > **Move folder...** moves the whole folder somewhere else.
 While MSFS (2020 or 2024) is running a flight, a small white plane shows where your aircraft is and
 which way it's heading, updated every 30 seconds (through SimConnect). **Center on ✈** at the right end of the top
 bar moves the map to it. Without the sim, or at its main menu, the plane is hidden and the button is
-greyed out. A sim that restarts is found again by itself.
+greyed out. A sim that restarts is found again by itself. **Settings > Browser > Enable SimConnect**
+turns this off: no plane, no button, and the app never connects to the sim.
 
 ### Plans that only name their airports
 
