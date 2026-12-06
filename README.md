@@ -25,7 +25,10 @@ folder for you. Updates go where the old version is.
 
 - Installs the right addon folder straight from the download: no manual unzipping.
 - Updates go where the old version lives, without asking.
-- Old versions go to the Recycle Bin, so the sim never loads both.
+- Old versions go to the Recycle Bin, so the sim never loads both. Or turn on **Zip the old addon if no
+  download is found in the downloads folder** (Settings): an old version whose download you no longer
+  have is kept as `addon-name-20251027.zip` right where it was (the download date, or else the folder's
+  modified date).
 - Handles version numbers in folder names: replace the old one or keep both.
 - Scans your library so existing addons update in place.
 - Works with Addons Linker and can make Community links.
@@ -151,16 +154,17 @@ internet). The map opens where you left it.
   | Little Navmap | Opens the file (found automatically; if not, you're asked once where `littlenavmap.exe` is). |
   | SimBrief | Opens SimBrief's planner in your web browser, airports and route filled in. |
   | Navigraph Charts | Makes a flight there from the route (needs Navigraph Charts). |
+  | PMS50 GTN 750 | Puts the plan in the GTN's own plan (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). Shown only when the GTN 750 is installed. |
 
-  A plan with stops at other airports is offered leg by leg: KSPB > KEUG > KHIO gives
-  KSPB > KEUG and KEUG > KHIO. SimBrief and Navigraph get the route as airport, navaid and fix
+  A plan with stops at other airports offers the full plan and then each leg: KSPB > KEUG > KHIO
+  gives Full plan, KSPB > KEUG and KEUG > KHIO. A leg sent to the GTN is written as a `.pln` of its own. SimBrief and Navigraph get the route as airport, navaid and fix
   names, so waypoints you made yourself in a planner are left out.
 - **Find in addon library:** shows the Library with the addons that add the plan's airports.
   Right-click an airport mark on the map to look up just that airport.
 - **Copy route string:** the plan as an ATC-style route, e.g.
   `EGKB/21 KONAN CIV SPA ... BEGLA KUVE2U LZIB/22`.
   Runways, SID, airways and STAR as the plan has them. A STAR's entry fix is included only when
-  the plan lists it.
+  the plan lists it. A plan with stops offers the full plan and then each leg.
 - **Folder color:** the color of that folder's lines.
 
 Right-click a folder > **Move folder...** moves the whole folder somewhere else.
@@ -254,7 +258,7 @@ it's installed, then in a built-in airport list (OurAirports).
 
 ### Other
 
-- Replaced versions go to the Recycle Bin, never deleted outright.
+- Replaced versions go to the Recycle Bin (or are zipped in place), never deleted outright.
 - **Tools > Ad blocker settings:** fine-tune or switch off the ad blocker per site.
 - **Tools > Reset window positions** puts all windows and the Library and Flight plans columns
   back to the start.
