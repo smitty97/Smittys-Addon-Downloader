@@ -119,8 +119,8 @@ flight plans folder and its subfolders (`.pln`, and Little Navmap `.lnmpln` unle
 name is beside it), and draws them on a world map (the map needs internet). The map opens where you
 left it.
 
-A plan saved as both `.pln` and `.lnmpln` shows once, as `name.pln / .lnmpln`. **Open in > Little Navmap**
-then lets you pick which file opens, and moving the plan takes both files.
+A plan saved as both `.pln` and `.lnmpln` shows once, as `name.pln / .lnmpln`. **Open in...**
+then lets you pick which file Little Navmap opens, and moving the plan takes both files.
 
 ![Flight plans on the map](screenshots/screenshot-flightplans.png)
 
@@ -160,21 +160,23 @@ then lets you pick which file opens, and moving the plan takes both files.
   A leg in the same folder wins; elsewhere the chain only goes on when exactly one plan fits.
 - **Move to:** move the selected plans into another subfolder (or any folder). You can also drag
   them onto a folder on the left.
-- **Open in:**
+- **Open in...:** a small window. At the top, pick **Full plan** or one leg (a plan with stops at
+  other airports: KSPB > KEUG > KHIO offers Full plan, KSPB > KEUG and KEUG > KHIO). Then tick where it
+  goes (the ticks are remembered for next time) and click **Open**:
 
   | | |
   |---|---|
   | MSFS 2024 | Loads the plan into the sim: the aircraft's GPS / FMS, the EFB and ATC (see [Sending a plan to MSFS 2024](#sending-a-plan-to-msfs-2024)). Needs a `.pln` and a flight loaded. |
-  | Little Navmap | Opens the file (found automatically). Says "(not installed)" when it isn't found; click it anyway to show where `littlenavmap.exe` is. For a `.pln` / `.lnmpln` pair, pick which. |
+  | PMS50 GTN 750 | Puts the plan in the GTN's own plan file (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). |
+  | Little Navmap | Opens the file (found automatically; if not, you're asked where `littlenavmap.exe` is). For a `.pln` / `.lnmpln` pair, pick which. |
+  | Navigraph Charts | Makes a flight in Navigraph Charts from the route. |
   | SimBrief | Opens SimBrief's planner in your web browser (or this one: Settings > Browser) with the airports and route filled in. |
   | SkyVector | Opens skyvector.com in your web browser (or this one: Settings > Browser) with the route drawn on its chart. |
-  | Navigraph Charts | Makes a flight in Navigraph Charts from the route. Says "(not installed)" without Navigraph Charts. |
-  | PMS50 GTN 750 | Puts the plan in the GTN's own plan file (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). Says "(not installed)" without the GTN 750. |
 
-  A plan with stops at other airports offers the full plan and then each leg: KSPB > KEUG > KHIO
-  gives Full plan, KSPB > KEUG and KEUG > KHIO. A leg sent to the GTN is written as a `.pln` of its
-  own. SimBrief, SkyVector and Navigraph get the route as airport, navaid and fix names, so waypoints
-  you made yourself in a planner are left out.
+  A place that can't take the plan is greyed out with the reason, such as "(not installed)" or
+  "(needs a .pln)". A leg sent to the sim, the GTN or Little Navmap is written as a `.pln` of its own.
+  SimBrief, SkyVector and Navigraph get the route as airport, navaid and fix names, so waypoints you
+  made yourself in a planner are left out.
 - **Show ... in addon library:** shows the Library with the addons that add the plan's airports.
   Right-click an airport mark on the map to look up just that airport.
 - **Copy route string:** the plan as an ATC-style route, e.g.
@@ -220,13 +222,13 @@ turns this off: no plane, no button, no Open in MSFS 2024, and the app never con
 
 ### Sending a plan to MSFS 2024
 
-**Open in > MSFS 2024** hands the plan (or one leg of it) to the aircraft's avionics, the EFB and ATC,
+**Open in... > MSFS 2024** hands the plan (or one leg of it) to the aircraft's avionics, the EFB and ATC,
 in MSFS 2024 with a flight loaded. The sim only takes plans this way from inside itself, so it uses
 the **sim bridge**: a small package (`smitty-addondownloader-simbridge`) that setup puts in the app's
 data folder and links into the 2024 Community folder. The sim loads it when it starts. It runs in the
 background of the EFB with nothing on screen, and only talks to this app on this PC (localhost port
 48713). **Settings > MSFS > Link the sim bridge** shows whether it's linked; untick it to remove the
-link (the package stays in the app's data folder), tick it to link it again. **Open in > MSFS 2024**
+link (the package stays in the app's data folder), tick it to link it again. **Open in... > MSFS 2024**
 offers to link it when it isn't.
 
 **Waypoint names.** The plan's own waypoints (WP1, Cannes, ...) keep their names in the EFB. The sim's
