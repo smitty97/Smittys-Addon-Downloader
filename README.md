@@ -27,7 +27,7 @@ folder for you. Updates go where the old version is.
 - Installs the right addon folder straight from the download: no manual unzipping.
 - Updates go where the old version lives, without asking.
 - Old versions go to the Recycle Bin, so the sim never loads both. Or turn on **Zip the old addon if no
-  download is found in the downloads folder** (Settings): an old version whose download you no longer
+  download is found in the downloads folder** (Settings > Download folders): an old version whose download you no longer
   have is kept as `addon-name-20251027.zip` right where it was (the download date, or else the folder's
   modified date).
 - Handles version numbers in folder names: replace the old one or keep both.
@@ -35,7 +35,8 @@ folder for you. Updates go where the old version is.
 - Works with Addons Linker and can make Community links.
 - Hovering a link shows whether you have that addon and where.
 - Built-in ad blocker, kept logins and addon-site bookmarks.
-- Keeps your flight plans in one folder and shows them all on a map or globe.
+- Keeps your flight plans in one folder and shows them all on a map or globe, with your aircraft
+  on it while the sim is running.
 
 ## Installing
 
@@ -56,9 +57,13 @@ folder for you. Updates go where the old version is.
 
 ## Getting started
 
-1. On first start, Settings opens. Choose where your addons go:
-   - straight into the Community folder of MSFS 2020 or 2024 (found automatically), or
-   - into one or more Addons Linker library folders.
+1. On first start, Settings opens (later: **Tools > Settings**). It has three tabs:
+
+   | | |
+   |---|---|
+   | **Community folders** | Where your addons go: straight into the Community folder of MSFS 2020 or 2024 (found automatically), or into one or more Addons Linker library folders. |
+   | **Download folders** | The download folder, the **Installers & tools** folder and the **Flight plans** folder, and what happens to old versions and downloaded files. |
+   | **Browser** | Home page, ad blocker, where the app's own links open, and the theme. |
 2. Your addon folders are scanned, and every addon found is remembered with its folder.
    From now on, an update of one of them is installed into the same place.
 3. Sign in to your addon's download site in the browser and download as usual.
@@ -88,7 +93,7 @@ An update of an addon you already have goes straight back to its folder.
 ### Installers and tools
 
 - An archive with no addon in it is unpacked into the **Installers & tools** folder (set in
-  Settings) without asking.
+  Settings > Download folders) without asking.
 - If there's an installer inside (`.msi` / `.exe`), you're asked whether to run it.
 - Installers downloaded on their own are saved there too, and you're asked whether to run them.
 
@@ -96,11 +101,11 @@ An update of an addon you already have goes straight back to its folder.
 
 ### Flight plans
 
-- A `.pln` or Little Navmap `.lnmpln` file is moved into the **Flight plans** folder (set in Settings). Nothing else.
+- A `.pln` or Little Navmap `.lnmpln` file is moved into the **Flight plans** folder (set in Settings > Download folders). Nothing else.
 - A download with flight plans inside (a tour with its plans and a PDF, say): you're asked
   whether to copy that folder into the flight plans folder or one of its subfolders, under a
   name you can change.
-- Unless **Keep downloaded files** is on (Settings), the unpacked folder then goes to the
+- Unless **Keep downloaded files** is on (Settings > Download folders), the unpacked folder then goes to the
   Recycle Bin, so it's moved rather than copied.
 - Right-click a finished flight plan download > **Show on map** to see it in the Flight plans window.
 
@@ -155,13 +160,14 @@ then lets you pick which file opens, and moving the plan takes both files.
 
   | | |
   |---|---|
-  | Little Navmap | Opens the file (found automatically; if not, you're asked once where `littlenavmap.exe` is). For a `.pln` / `.lnmpln` pair, pick which. |
-  | SimBrief | Opens SimBrief's planner in your web browser, airports and route filled in. |
-  | Navigraph Charts | Makes a flight there from the route (needs Navigraph Charts). |
-  | PMS50 GTN 750 | Puts the plan in the GTN's own plan (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). Shown only when the GTN 750 is installed. |
+  | Little Navmap | Opens the file (found automatically). Says "(not installed)" when it isn't found; click it anyway to show where `littlenavmap.exe` is. For a `.pln` / `.lnmpln` pair, pick which. |
+  | SimBrief | Opens SimBrief's planner in your web browser (or this one: Settings > Browser), airports and route filled in. |
+  | SkyVector | Opens skyvector.com in your web browser (or this one: Settings > Browser) with the route drawn on its chart. |
+  | Navigraph Charts | Makes a flight there from the route. Says "(not installed)" without Navigraph Charts. |
+  | PMS50 GTN 750 | Puts the plan in the GTN's own plan (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). Says "(not installed)" without the GTN 750. |
 
   A plan with stops at other airports offers the full plan and then each leg: KSPB > KEUG > KHIO
-  gives Full plan, KSPB > KEUG and KEUG > KHIO. A leg sent to the GTN is written as a `.pln` of its own. SimBrief and Navigraph get the route as airport, navaid and fix
+  gives Full plan, KSPB > KEUG and KEUG > KHIO. A leg sent to the GTN is written as a `.pln` of its own. SimBrief, SkyVector and Navigraph get the route as airport, navaid and fix
   names, so waypoints you made yourself in a planner are left out.
 - **Find in addon library:** shows the Library with the addons that add the plan's airports.
   Right-click an airport mark on the map to look up just that airport.
@@ -198,6 +204,13 @@ Right-click a folder > **Move folder...** moves the whole folder somewhere else.
   subfolders share their top folder's color), or by type (VFR, IFR). Also sets those colors, the
   selected color and the line width.
 
+### Your aircraft
+
+While MSFS (2020 or 2024) is running a flight, a small white plane shows where your aircraft is and
+which way it's heading, updated every 30 seconds (through SimConnect). **Center on ✈** at the right end of the top
+bar moves the map to it. Without the sim, or at its main menu, the plane is hidden and the button is
+greyed out. A sim that restarts is found again by itself.
+
 ### Plans that only name their airports
 
 Little Navmap can save plans that way. They're drawn as a straight line between the two
@@ -212,7 +225,7 @@ it's installed, then in a built-in airport list (OurAirports).
 - With several library folders, a new addon is suggested a folder: beside addons with similar
   folder names (same creator and kind), or else the library folder named for its type (airports,
   aircraft, liveries, utilities).
-- Optional (Settings): link each **new** addon into the Community folder, so it's in the sim right
+- Optional (Settings > Community folders): link each **new** addon into the Community folder, so it's in the sim right
   away without switching it on in Addons Linker. Updates never make a link. The install window
   lets you change this for one download.
 
@@ -264,6 +277,8 @@ it's installed, then in a built-in airport list (OurAirports).
 
 - Replaced versions go to the Recycle Bin (or are zipped in place), never deleted outright.
 - **Tools > Ad blocker settings:** fine-tune or switch off the ad blocker per site.
+- **Settings > Browser > Open app links in:** links the app opens itself (SimBrief, SkyVector, Ko-fi, credits) go to your
+  default browser or to this one. Links clicked on a page always stay in this browser.
 - **Help > Support the developer** opens the [Ko-fi page](https://ko-fi.com/smitty97).
 - **Tools > Reset window positions** puts all windows and the Library and Flight plans columns
   back to the start.
@@ -312,5 +327,6 @@ It's optional, and you don't need a Ko-fi account: pay by card or PayPal.
 | Map data | © OpenStreetMap contributors (ODbL). Map styles from OpenTopoMap, Esri, Stadia Maps, OpenMapTiles, CARTO, Thunderforest and MapTiler, credited on the map. |
 | Aviation overlay | [openAIP](https://www.openaip.net) |
 | Airport list | [OurAirports](https://ourairports.com/data/) (public domain). When installed, Little Navmap's airport and navigation data is used (Little Navmap by Alexander Barthel, GPLv3). |
+| Aircraft position | SimConnect.dll from the Microsoft Flight Simulator SDK (Microsoft SDK terms). |
 
 By smitty.
