@@ -26,10 +26,10 @@ folder for you. Updates go where the old version is.
 
 - Installs the right addon folder straight from the download: no manual unzipping.
 - Updates go where the old version lives, without asking.
-- Old versions go to the Recycle Bin, so the sim never loads both. Or turn on **Zip the old addon if no
-  download is found in the downloads folder** (Settings > Download folders): an old version whose download you no longer
-  have is kept as `addon-name-20251027.zip` right where it was (the download date, or else the folder's
-  modified date).
+- Old versions go to the Recycle Bin, so the sim never loads both. Or turn on **Zip the old addon if
+  no download is found in the downloads folder** (Settings > Download folders): an old version whose
+  download you no longer have is kept as `addon-name-20251027.zip` right where it was (the download
+  date, or else the folder's modified date).
 - Handles version numbers in folder names: replace the old one or keep both.
 - Scans your library so existing addons update in place.
 - Works with Addons Linker and can make Community links.
@@ -45,6 +45,8 @@ folder for you. Updates go where the old version is.
 3. Run the setup program in it (`AddonDownloader-Setup-<version>.exe`).
    - No administrator rights needed: it installs for your Windows account only.
    - It goes into `%AppData%\AddonDownloader`, with Start menu and desktop shortcuts if you want them.
+   - It also puts the [sim bridge](#sending-a-plan-to-msfs-2024) (for Open in MSFS 2024) in the app's data
+     folder and, unless you untick it, links it into MSFS 2024's Community folder. Uninstalling removes both.
 4. If Windows says **"Windows protected your PC"**, click **More info**, then **Run anyway**.
    The setup isn't signed with a paid certificate, so SmartScreen doesn't know it yet.
 5. Settings opens on first start. See [Getting started](#getting-started).
@@ -57,17 +59,18 @@ folder for you. Updates go where the old version is.
 
 ## Getting started
 
-1. On first start, Settings opens (later: **Tools > Settings**). It has three tabs:
+1. On first start, Settings opens (later: **Tools > Settings**). It has four tabs:
 
    | | |
    |---|---|
    | **Community folders** | Where your addons go: straight into the Community folder of MSFS 2020 or 2024 (found automatically), or into one or more Addons Linker library folders. |
    | **Download folders** | The download folder, the **Installers & tools** folder and the **Flight plans** folder, and what happens to old versions and downloaded files. |
-   | **Browser** | Home page, ad blocker, where the app's own links open, the theme, and SimConnect (your aircraft on the flight plans map). |
+   | **Browser** | Home page, ad blocker, where the app's own links open, and the theme. |
+   | **MSFS** | SimConnect (your aircraft on the flight plans map, Open in MSFS 2024) and the sim bridge's link into MSFS 2024's Community folder. |
 2. Your addon folders are scanned, and every addon found is remembered with its folder.
    From now on, an update of one of them is installed into the same place.
 3. Sign in to your addon's download site in the browser and download as usual.
-   Example bookmarks to flightsim.to and Hangar Addons go right to your downloads that have updates.
+   The example bookmarks for flightsim.to and Hangar Addons go straight to your downloads that have updates.
 
 A new addon opens a small window asking where to put it (a suggestion is filled in).
 An update of an addon you already have goes straight back to its folder.
@@ -105,15 +108,16 @@ An update of an addon you already have goes straight back to its folder.
 - A download with flight plans inside (a tour with its plans and a PDF, say): you're asked
   whether to copy that folder into the flight plans folder or one of its subfolders, under a
   name you can change.
-- Unless **Keep downloaded files** is on (Settings > Download folders), the unpacked folder then goes to the
-  Recycle Bin, so it's moved rather than copied.
+- Unless **Keep downloaded files** is on (Settings > Download folders), the unpacked folder then goes
+  to the Recycle Bin, so it's moved rather than copied.
 - Right-click a finished flight plan download > **Show on map** to see it in the Flight plans window.
 
 ## Flight plans window
 
-**Library > Flight plans** (Ctrl+Shift+F, or the globe button next to Library) lists every plan (`.pln`, and Little Navmap `.lnmpln` unless a `.pln` of the same name is beside it)
-in the flight plans folder and its subfolders, and draws them on a world map (the map needs
-internet). The map opens where you left it.
+**Library > Flight plans** (Ctrl+Shift+F, or the globe button next to Library) lists every plan in the
+flight plans folder and its subfolders (`.pln`, and Little Navmap `.lnmpln` unless a `.pln` of the same
+name is beside it), and draws them on a world map (the map needs internet). The map opens where you
+left it.
 
 A plan saved as both `.pln` and `.lnmpln` shows once, as `name.pln / .lnmpln`. **Open in > Little Navmap**
 then lets you pick which file opens, and moving the plan takes both files.
@@ -125,8 +129,8 @@ then lets you pick which file opens, and moving the plan takes both files.
 - **Search box:** matches titles, file and folder names, and airports, VORs and fixes anywhere
   on the route, not just the two ends. Several words show plans matching any of them
   (`KSEA KBFI`: plans with either); put `"words in quotes"` to find them together.
-- **Folders on the left** (like the Library): pick one to see only its plans and its
-  subfolders'. *(in top level)* shows only the plans right in the flight plans folder.
+- **Folders on the left** (like the Library): pick one to see only the plans in it and its
+  subfolders. *(in top level)* shows only the plans right in the flight plans folder.
 - Click a column header to sort. The columns clicked before it (up to 3) decide the order
   within it.
 - **Waypts** counts the waypoints between the airports ("direct" for a plan that goes straight
@@ -146,7 +150,7 @@ then lets you pick which file opens, and moving the plan takes both files.
 - Ctrl+click or Shift+click in the list, or Ctrl+click on the map.
 - Hold **Shift** and drag a box on the map (blue): every line through it is selected.
 - Hold **Ctrl+Shift** and drag (green box): only the lines wholly inside it are selected.
-- Right-click > **Zoom map to** shows the selected plans on the map.
+- Right-click > **Zoom map to plans:** zooms the map to the selected plans.
 - To unselect: press Esc, or click an empty spot on the map.
 
 ### Right-click a plan
@@ -160,16 +164,18 @@ then lets you pick which file opens, and moving the plan takes both files.
 
   | | |
   |---|---|
+  | MSFS 2024 | Loads the plan into the sim: the aircraft's GPS / FMS, the EFB and ATC (see [Sending a plan to MSFS 2024](#sending-a-plan-to-msfs-2024)). Needs a `.pln` and a flight loaded. |
   | Little Navmap | Opens the file (found automatically). Says "(not installed)" when it isn't found; click it anyway to show where `littlenavmap.exe` is. For a `.pln` / `.lnmpln` pair, pick which. |
-  | SimBrief | Opens SimBrief's planner in your web browser (or this one: Settings > Browser), airports and route filled in. |
+  | SimBrief | Opens SimBrief's planner in your web browser (or this one: Settings > Browser) with the airports and route filled in. |
   | SkyVector | Opens skyvector.com in your web browser (or this one: Settings > Browser) with the route drawn on its chart. |
-  | Navigraph Charts | Makes a flight there from the route. Says "(not installed)" without Navigraph Charts. |
-  | PMS50 GTN 750 | Puts the plan in the GTN's own plan (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). Says "(not installed)" without the GTN 750. |
+  | Navigraph Charts | Makes a flight in Navigraph Charts from the route. Says "(not installed)" without Navigraph Charts. |
+  | PMS50 GTN 750 | Puts the plan in the GTN's own plan file (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). Says "(not installed)" without the GTN 750. |
 
   A plan with stops at other airports offers the full plan and then each leg: KSPB > KEUG > KHIO
-  gives Full plan, KSPB > KEUG and KEUG > KHIO. A leg sent to the GTN is written as a `.pln` of its own. SimBrief, SkyVector and Navigraph get the route as airport, navaid and fix
-  names, so waypoints you made yourself in a planner are left out.
-- **Find in addon library:** shows the Library with the addons that add the plan's airports.
+  gives Full plan, KSPB > KEUG and KEUG > KHIO. A leg sent to the GTN is written as a `.pln` of its
+  own. SimBrief, SkyVector and Navigraph get the route as airport, navaid and fix names, so waypoints
+  you made yourself in a planner are left out.
+- **Show ... in addon library:** shows the Library with the addons that add the plan's airports.
   Right-click an airport mark on the map to look up just that airport.
 - **Copy route string:** the plan as an ATC-style route, e.g.
   `EGKB/21 KONAN CIV SPA ... BEGLA KUVE2U LZIB/22`.
@@ -201,33 +207,60 @@ Right-click a folder > **Move folder...** moves the whole folder somewhere else.
 - **openAIP aviation overlay:** airspaces and airports (free key).
 - **Projection:** Flat or Globe. Long routes follow the earth's curve (great circles).
 - **Plan lines:** color by top-level folder (the color also shows beside the folder name; deeper
-  subfolders share their top folder's color), or by type (VFR, IFR). Also sets those colors, the
-  selected color and the line width.
+  subfolders share their top folder's color), or by type (VFR, IFR). This menu also sets those
+  colors, the selected plan's color and the line width.
 
 ### Your aircraft
 
 While MSFS (2020 or 2024) is running a flight, a small white plane shows where your aircraft is and
-which way it's heading, updated every 30 seconds (through SimConnect). **Center on ✈** at the right end of the top
-bar moves the map to it. Without the sim, or at its main menu, the plane is hidden and the button is
-greyed out. A sim that restarts is found again by itself. **Settings > Browser > Enable SimConnect**
-turns this off: no plane, no button, and the app never connects to the sim.
+which way it's heading, updated every 30 seconds (through SimConnect). **Center on ✈** at the right
+end of the top bar moves the map to it. Without the sim, or at its main menu, the plane is hidden and the button is
+greyed out. A sim that restarts is found again by itself. **Settings > MSFS > Enable SimConnect**
+turns this off: no plane, no button, no Open in MSFS 2024, and the app never connects to the sim.
+
+### Sending a plan to MSFS 2024
+
+**Open in > MSFS 2024** hands the plan (or one leg of it) to the aircraft's avionics, the EFB and ATC,
+in MSFS 2024 with a flight loaded. The sim only takes plans this way from inside itself, so it uses
+the **sim bridge**: a small package (`smitty-addondownloader-simbridge`) that setup puts in the app's
+data folder and links into the 2024 Community folder. The sim loads it when it starts. It runs in the
+background of the EFB with nothing on screen, and only talks to this app on this PC (localhost port
+48713). **Settings > MSFS > Link the sim bridge** shows whether it's linked; untick it to remove the
+link (the package stays in the app's data folder), tick it to link it again. **Open in > MSFS 2024**
+offers to link it when it isn't.
+
+**Waypoint names.** The plan's own waypoints (WP1, Cannes, ...) keep their names in the EFB. The sim's
+Garmin units throw them away and number them FPL000, FPL001 and so on; the app can't change that. A
+community patch, [Garmin v2 - Named user waypoints](https://devsupport.flightsimulator.com/t/msfs-2024-garmin-avionics-replace-named-user-waypoints-with-fplnnn/18837)
+(`zz-wt-named-user-waypoints`), makes them keep the names:
+
+| | |
+|---|---|
+| GNS 430 / 530 (v2), G1000 (v2) | The names show (tested on the GNS 530; the G1000 per the patch's author), cut to 5 letters and digits (Cannes7 > CANNE). A name already used in the plan, or one that can't be made into an ident, still gets an FPL number. |
+| G3000 | Not covered by the patch (it has its own copy of the Garmin code), so it keeps the sim's behaviour (not tested here). |
+| PMS50 GTN 750 | Not changed: it reads the sim's older ATC plan, with FPL numbers. |
+
+> The patch replaces the GNS's whole Garmin library file, so **don't use it together with CCM's GNS mod
+> (`zz-wt-gns-tweaks`)**, which replaces the same file: only one of them would work, and the GNS would
+> lose the other's changes.
 
 ### Plans that only name their airports
 
-Little Navmap can save plans that way. They're drawn as a straight line between the two
-airports, with "direct" in the Waypts column. The airports are looked up in your addons first
-(an addon can add an airport the sim doesn't have, such as a historical field, and when two
-addons share a code the one nearest the route is taken), then in Little Navmap's database if
-it's installed, then in a built-in airport list (OurAirports).
+Some plans name just their two airports, with no waypoints in between (Little Navmap can save them
+like that). They're drawn as a straight line between the two airports, with "direct" in the Waypts
+column. The airports are looked up in your addons first (an addon can add an airport the sim doesn't
+have, such as a historical field, and when two addons share a code the one nearest the route is
+taken), then in Little Navmap's database if it's installed, then in a built-in airport list
+(OurAirports).
 
 ## Addons Linker mode
 
 - Addons go into your library folders instead of Community. Addons Linker finds them there.
-- With several library folders, a new addon is suggested a folder: beside addons with similar
-  folder names (same creator and kind), or else the library folder named for its type (airports,
-  aircraft, liveries, utilities).
-- Optional (Settings > Community folders): link each **new** addon into the Community folder, so it's in the sim right
-  away without switching it on in Addons Linker. Updates never make a link. The install window
+- With several library folders, the app suggests a folder for a new addon: beside addons with
+  similar folder names (same creator and kind), or else the library folder named for its type
+  (airports, aircraft, liveries, utilities).
+- Optional (Settings > Community folders): link each **new** addon into the Community folder, so
+  it's in the sim right away without switching it on in Addons Linker. Updates never make a link. The install window
   lets you change this for one download.
 
 ## The Library
@@ -246,11 +279,11 @@ it's installed, then in a built-in airport list (OurAirports).
   `"words in quotes"` to find them together.
 - Right-click an addon with airports > **Show flight plans:** the Flight plans window lists the
   plans that use any of its airports.
-- **Rescan** (F5) any time (after moving addons around, say). It's also rescanned quietly each
-  time the app starts.
+- **Rescan** (F5) any time (after moving addons around, say). The library is also rescanned
+  quietly each time the app starts; the status bar says so only if something changed.
 - The scan repairs Community links whose addon folder was moved, and says which ones.
 - An addon folder found in more than one place shows as **Duplicate** (hover it to see where).
-  Its link is never repaired, since the right copy can't be told apart.
+  Its link is never repaired, since there's no telling which copy is the right one.
 - Moving addons to another folder from the Library also updates their Community links.
 - The folder tree on the left starts from the Community folder, each library folder, and the
   flight plans, installers and download folders. Anything elsewhere is under *Other folders*.
@@ -278,8 +311,8 @@ it's installed, then in a built-in airport list (OurAirports).
 
 - Replaced versions go to the Recycle Bin (or are zipped in place), never deleted outright.
 - **Tools > Ad blocker settings:** fine-tune or switch off the ad blocker per site.
-- **Settings > Browser > Open app links in:** links the app opens itself (SimBrief, SkyVector, Ko-fi, credits) go to your
-  default browser or to this one. Links clicked on a page always stay in this browser.
+- **Settings > Browser > Open app links in:** links the app opens itself (SimBrief, SkyVector, Ko-fi,
+  credits) go to your default browser or to this one. Links clicked on a page always stay in this browser.
 - **Help > Support the developer** opens the [Ko-fi page](https://ko-fi.com/smitty97).
 - **Tools > Reset window positions** puts all windows and the Library and Flight plans columns
   back to the start.
@@ -300,17 +333,19 @@ it's installed, then in a built-in airport list (OurAirports).
 | `log.txt` | this week's log, useful when something goes wrong |
 | `log-yyyyMMdd.zip` | earlier weeks' logs (named by the week's first day) |
 
-`%LocalAppData%\AddonDownloader`: the browser profile (sign-ins, cookies, cache) and the ad blocker.
+`%LocalAppData%\AddonDownloader`: the browser profile (sign-ins, cookies, cache), the ad blocker,
+`SimConnect.dll`, and the sim bridge (`SimBridge\smitty-addondownloader-simbridge`, linked into MSFS
+2024's Community folder).
 
 Registry (`HKEY_CURRENT_USER\Software\AddonDownloader`): window sizes and positions, the Library
 and Flight plans columns, whether the folder trees show, and where the flight plans map was left.
 
 **File > Backup data folder** zips these files into your Downloads folder as
 `<username>-addonsdownloader-data-<date>-<time>.zip`, to send along when reporting a problem.
-Your map API keys are left out of the settings in it, and so are the program and the `.bak` copies.
+The zip leaves out your map API keys, the program and the `.bak` copies.
 
 Uninstalling never touches your installed addons. It asks whether to keep your settings and
-remembered addons for a later reinstall.
+remembered addons for a later reinstall, and removes the sim bridge and its link.
 
 ## Support
 
