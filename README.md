@@ -177,6 +177,8 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   "(needs a .pln)". A leg sent to the sim, the GTN or Little Navmap is written as a `.pln` of its own.
   SimBrief, SkyVector and Navigraph get the route as airport, navaid and fix names, so waypoints you
   made yourself in a planner are left out.
+
+  ![One plan opened in SimBrief, SkyVector, Little Navmap, Navigraph Charts and MSFS 2024 at once](screenshots/open-in-everywhere.png)
 - **Show ... in addon library:** shows the Library with the addons that add the plan's airports.
   Right-click an airport mark on the map to look up just that airport.
 - **Copy route string:** the plan as an ATC-style route, e.g.
