@@ -6,7 +6,7 @@ A web browser for **Microsoft Flight Simulator 2020 and 2024** addons. Download 
 flightsim.to, Hangar Addons or any other site, and it is unpacked and installed into the right
 folder for you. Updates go where the old version is.
 
-**[⬇ Download the latest version](../../releases/latest)**
+**[⬇ Download the latest version](../../releases/latest)** · [☕ Support it on Ko-fi](https://ko-fi.com/smitty97)
 
 ## Contents
 
@@ -19,6 +19,7 @@ folder for you. Updates go where the old version is.
 - [The Library](#the-library)
 - [Handy to know](#handy-to-know)
 - [Where things are](#where-things-are)
+- [Support](#support)
 - [Credits](#credits)
 
 ## Why use it instead of a regular browser
@@ -109,6 +110,9 @@ An update of an addon you already have goes straight back to its folder.
 in the flight plans folder and its subfolders, and draws them on a world map (the map needs
 internet). The map opens where you left it.
 
+A plan saved as both `.pln` and `.lnmpln` shows once, as `name.pln / .lnmpln`. **Open in > Little Navmap**
+then lets you pick which file opens, and moving the plan takes both files.
+
 ![Flight plans on the map](screenshots/screenshot-flightplans.png)
 
 ### Finding plans
@@ -151,7 +155,7 @@ internet). The map opens where you left it.
 
   | | |
   |---|---|
-  | Little Navmap | Opens the file (found automatically; if not, you're asked once where `littlenavmap.exe` is). |
+  | Little Navmap | Opens the file (found automatically; if not, you're asked once where `littlenavmap.exe` is). For a `.pln` / `.lnmpln` pair, pick which. |
   | SimBrief | Opens SimBrief's planner in your web browser, airports and route filled in. |
   | Navigraph Charts | Makes a flight there from the route (needs Navigraph Charts). |
   | PMS50 GTN 750 | Puts the plan in the GTN's own plan (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). Shown only when the GTN 750 is installed. |
@@ -260,6 +264,7 @@ it's installed, then in a built-in airport list (OurAirports).
 
 - Replaced versions go to the Recycle Bin (or are zipped in place), never deleted outright.
 - **Tools > Ad blocker settings:** fine-tune or switch off the ad blocker per site.
+- **Help > Support the developer** opens the [Ko-fi page](https://ko-fi.com/smitty97).
 - **Tools > Reset window positions** puts all windows and the Library and Flight plans columns
   back to the start.
 - **Help > About** shows the version and build number, and what the app is made with.
@@ -290,6 +295,11 @@ Your map API keys are left out of the settings in it, and so are the program and
 
 Uninstalling never touches your installed addons. It asks whether to keep your settings and
 remembered addons for a later reinstall.
+
+## Support
+
+The app is free. If it saves you time, you can [buy me a coffee on Ko-fi](https://ko-fi.com/smitty97).
+It's optional, and you don't need a Ko-fi account: pay by card or PayPal.
 
 ## Credits
 
