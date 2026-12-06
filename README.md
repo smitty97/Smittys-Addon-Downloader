@@ -333,9 +333,14 @@ taken), then in Little Navmap's database if it's installed, then in a built-in a
 | `log.txt` | this week's log, useful when something goes wrong |
 | `log-yyyyMMdd.zip` | earlier weeks' logs (named by the week's first day) |
 
-`%LocalAppData%\AddonDownloader`: the browser profile (sign-ins, cookies, cache), the ad blocker,
-`SimConnect.dll`, and the sim bridge (`SimBridge\smitty-addondownloader-simbridge`, linked into MSFS
-2024's Community folder).
+`%LocalAppData%\AddonDownloader`:
+
+| Folder / file | What it is |
+|---|---|
+| `WebView2\` | the browser profile (sign-ins, cookies, cache) |
+| `Extensions\` | the ad blocker |
+| `SimConnect.dll` | talks to the sim (your aircraft on the flight plans map) |
+| `SimBridge\` | the [sim bridge](#sending-a-plan-to-msfs-2024) (`smitty-addondownloader-simbridge`), linked into MSFS 2024's Community folder for Open in MSFS 2024 |
 
 Registry (`HKEY_CURRENT_USER\Software\AddonDownloader`): window sizes and positions, the Library
 and Flight plans columns, whether the folder trees show, and where the flight plans map was left.
