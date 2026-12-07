@@ -44,8 +44,10 @@ folder for you. Updates go where the old version is.
 2. Unzip it (right-click > **Extract All...**), or just open the zip.
 3. Run the setup program in it (`AddonDownloader-Setup-<version>.exe`).
    - No administrator rights needed: it installs for your Windows account only.
-   - It goes into `%AppData%\AddonDownloader`, with Start menu and desktop shortcuts if you want them.
-   - It also puts the [sim bridge](#sending-a-plan-to-msfs-2024) (for Open in MSFS 2024) in the app's data
+   - The program goes into `%LocalAppData%\Programs\AddonDownloader`, with Start menu and desktop shortcuts
+     if you want them. Your settings, library and bookmarks are kept separately, in `%AppData%\AddonDownloader`
+     (see [Where things are](#where-things-are)).
+   - It also puts the [sim bridge](#sending-a-plan-to-msfs-2024) (for Open in MSFS 2024) in the program's
      folder and, unless you untick it, links it into MSFS 2024's Community folder. Uninstalling removes both.
 4. If Windows says **"Windows protected your PC"**, click **More info**, then **Run anyway**.
    The setup isn't signed with a paid certificate, so SmartScreen doesn't know it yet.
@@ -53,7 +55,7 @@ folder for you. Updates go where the old version is.
 
 | | |
 |---|---|
-| **Updating** | Run the newer setup the same way. Settings, remembered addons and bookmarks are kept. If the app is running, setup offers to close it. |
+| **Updating** | Run the newer setup the same way. Settings, remembered addons and bookmarks are kept. If the app is running, setup offers to close it. Version 0.9.4 and earlier kept the program in `%AppData%\AddonDownloader` and the browser profile, ad blocker and sim bridge in `%LocalAppData%\AddonDownloader`; 0.9.5 moves them all into the program's folder (sign-ins kept) and points your shortcuts and taskbar pins at it. |
 | **Removing** | Windows Settings > Apps > Installed apps > Addon Downloader > Uninstall. |
 | **Needs** | Windows 10 or 11, 64-bit, and the Microsoft Edge WebView2 runtime (part of Windows 11 and current Windows 10; if missing, get it from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/)). |
 
@@ -226,12 +228,12 @@ turns this off: no plane, no button, no Open in MSFS 2024, and the app never con
 
 **Open in... > MSFS 2024** hands the plan (or one leg of it) to the aircraft's avionics, the EFB and ATC,
 in MSFS 2024 with a flight loaded. The sim only takes plans this way from inside itself, so it uses
-the **sim bridge**: a small package (`smitty-addondownloader-simbridge`) that setup puts in the app's
-data folder and links into the 2024 Community folder. The sim loads it when it starts. It runs in the
-background of the EFB with nothing on screen, and only talks to this app on this PC (localhost port
-48713). **Settings > MSFS > Link the sim bridge** shows whether it's linked; untick it to remove the
-link (the package stays in the app's data folder), tick it to link it again. **Open in... > MSFS 2024**
-offers to link it when it isn't.
+the **sim bridge**: a small package (`smitty-addondownloader-simbridge`) that setup puts in the
+program's folder and links into the 2024 Community folder. The sim loads it when it starts. It runs in
+the background of the EFB with nothing on screen, and only talks to this app on this PC (localhost
+port 48713). **Settings > MSFS > Link the sim bridge** shows whether it's linked; untick it to remove
+the link (the package stays in the program's folder), tick it to link it again. **Open in... > MSFS
+2024** offers to link it when it isn't.
 
 **Waypoint names.** The plan's own waypoints (WP1, Cannes, ...) keep their names in the EFB. The sim's
 Garmin units throw them away and number them FPL000, FPL001 and so on; the app can't change that. A
@@ -324,12 +326,22 @@ taken), then in Little Navmap's database if it's installed, then in a built-in a
 
 ## Where things are
 
-`%AppData%\AddonDownloader`:
+`%LocalAppData%\Programs\AddonDownloader` (the program):
 
-| File | What it is |
+| Folder / file | What it is |
 |---|---|
 | `AddonDownloader.exe` | the app |
 | `Uninstall.exe` | removes it (also in Windows Settings > Apps > Installed apps) |
+| `README.txt` | the read me (also Help > Read me) |
+| `WebView2\` | the browser profile (sign-ins, cookies, cache) |
+| `Extensions\` | the ad blocker |
+| `SimConnect.dll` | talks to the sim (your aircraft on the flight plans map) |
+| `SimBridge\` | the [sim bridge](#sending-a-plan-to-msfs-2024) (`smitty-addondownloader-simbridge`), linked into MSFS 2024's Community folder for Open in MSFS 2024 |
+
+`%AppData%\AddonDownloader` (your own files):
+
+| File | What it is |
+|---|---|
 | `settings.xml` | your settings |
 | `addons.xml` | the remembered addons and their folders |
 | `bookmarks.xml` | your bookmarks |
@@ -337,24 +349,17 @@ taken), then in Little Navmap's database if it's installed, then in a built-in a
 | `log.txt` | this week's log, useful when something goes wrong |
 | `log-yyyyMMdd.zip` | earlier weeks' logs (named by the week's first day) |
 
-`%LocalAppData%\AddonDownloader`:
-
-| Folder / file | What it is |
-|---|---|
-| `WebView2\` | the browser profile (sign-ins, cookies, cache) |
-| `Extensions\` | the ad blocker |
-| `SimConnect.dll` | talks to the sim (your aircraft on the flight plans map) |
-| `SimBridge\` | the [sim bridge](#sending-a-plan-to-msfs-2024) (`smitty-addondownloader-simbridge`), linked into MSFS 2024's Community folder for Open in MSFS 2024 |
-
 Registry (`HKEY_CURRENT_USER\Software\AddonDownloader`): window sizes and positions, the Library
 and Flight plans columns, whether the folder trees show, and where the flight plans map was left.
 
-**File > Backup data folder** zips these files into your Downloads folder as
+**File > Backup data folder** zips the `%AppData%\AddonDownloader` files into your Downloads folder as
 `<username>-addonsdownloader-data-<date>-<time>.zip`, to send along when reporting a problem.
-The zip leaves out your map API keys, the program and the `.bak` copies.
+The zip leaves out your map API keys and the `.bak` copies.
 
-Uninstalling never touches your installed addons. It asks whether to keep your settings and
-remembered addons for a later reinstall, and removes the sim bridge and its link.
+Uninstalling never touches your installed addons. It removes the program, the ad blocker, the sim
+bridge and its link. It asks whether to keep your settings, remembered addons and browser sign-ins
+for a later reinstall: keep them, and `%AppData%\AddonDownloader` and the browser profile (`WebView2\`)
+stay; otherwise both go.
 
 ## Support
 
