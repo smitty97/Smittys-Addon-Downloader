@@ -493,7 +493,7 @@ it's installed, then in a built-in airport list (OurAirports).
 
 ## Where things are
 
-### `%LocalAppData%\Programs\AddonDownloader` (this folder)
+### `%LocalAppData%\Programs\AddonDownloader` (the program)
 
 | File or folder | What it is |
 |---|---|
