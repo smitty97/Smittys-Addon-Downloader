@@ -56,7 +56,8 @@ https://developer.microsoft.com/microsoft-edge/webview2/).
      folders.
    - **Download folders:** the download folder, the "Installers & tools" folder and the
      flight plans folder, and what happens to old versions and downloaded files.
-   - **Browser:** home page, ad blocker, where the app's own links open, and the app theme.
+   - **Browser:** home page, ad blocker, where the app's own links open, the app theme, and units
+     (nm / kt or km / kph, for flight plan distances and the cruise TAS).
    - **MSFS:** Enable SimConnect (your aircraft on the flight plans map) and the sim
      bridge's link into MSFS 2024's Community folder (needed for Open in MSFS 2024, which
      works with SimConnect on or off).
@@ -227,7 +228,9 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   on the route, not just the two ends. Several words show plans matching any of them
   (`KSEA KBFI`: plans with either); put "words in quotes" to find them together.
 - **Search keywords** narrow the list down, and combine with each other and with words:
-  `dep:KSPB` (departure), `dest:KSPB` (destination), `min:100` and `max:200` (length in nm).
+  `dep:KSPB` (departure), `dest:KSPB` (destination), `min:100` and `max:200` (length, in nm or km as
+  set in Settings > Browser > Units), `tmin:60` and `tmax:120` (minutes, or `1:30`, at the Cruise
+  TAS; ignored without one), and `type:vfr` or `type:ifr`.
   For example `dep:KSPB min:100 max:200`. An airport can also be part of its name
   (`dest:scappoose`); the same keyword twice means either (`dep:KSPB dep:KHIO`).
 
@@ -236,7 +239,10 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
 - **Folders on the left** (like the Library): pick one to see only the plans in it and its
   subfolders. "(in top level)" shows only the plans right in the flight plans folder. The
   button at the far left shows or hides the folders; hidden, the list shows every folder.
-- **VFR + IFR:** the box beside the search shows only VFR or only IFR plans.
+- **Filter** (the funnel right of the search): a window with each of these in a box of its own -
+  Words, Departure and Destination (one or more airports), VFR and IFR, Distance and Time from / to.
+  OK writes them into the search box; **Clear** empties them all. The funnel shows as pressed while
+  a keyword or VFR / IFR only is narrowing the list.
 - **Rescan** (F5) reads the folder again, for plans added from outside the app. Plans the
   app downloads, saves or moves show by themselves.
 - **Duplicates** (below All plans): the plans that have a copy - same departure, destination and
@@ -247,9 +253,12 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
 - **Format:** which sim the .pln was saved for - MSFS 2024, MSFS 2020 or FSX/P3D (from the
   version written in the file) - or Little Navmap for its own format. Empty when the file
   doesn't say. Type "2024" in the search box to list only those.
-- **Waypts** counts the waypoints between the airports ("direct" for a plan that goes straight
+- **Waypts** counts the waypoints between the airports ("DCT", direct, for a plan that goes straight
   from one airport to the other).
 - **Stops** counts the airports between departure and destination.
+- **Dist** is the plan's length, in nm or km (Settings > Browser > Units).
+- **HH:MM:** the time for the plan's length at the **Cruise TAS** typed in the box at the top (kt
+  or kph, remembered), in still air. Empty until a TAS is typed.
 
 ### On the map
 
@@ -280,7 +289,7 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   one leg). A leg in the same folder wins; elsewhere the chain only goes on when exactly one
   plan fits.
 - **Rename...** (or F2): renames the plan's file, and its .lnmpln with it.
-- **Edit plan...:** opens the plan in the [New plan from route string](#new-plan-from-route-string)
+- **Edit plan...:** opens the plan in the [Create New Plan](#create-new-plan)
   window, its route placed again (its own user points as positions), with its type, altitude,
   folder and file name.
   - Saved under the same name with a changed route, it asks: update the plan (the old version
@@ -339,9 +348,10 @@ start unticked. Click an addon to highlight its stars, double-click to go there.
 Show in addon library or Show on map. The divider between folders and Addon scenery can be
 dragged.
 
-### New plan from route string
+### Create New Plan
 
-The button, or Ctrl+N. A route string on the clipboard is filled in for you.
+The button, or Ctrl+N. A route string on the clipboard is filled in for you, or click
+**SimBrief import...** in the window for your latest SimBrief plan.
 
 - Paste a route string such as `EGKB/21 KONAN CIV SPA ... BEGLA KUVEX KUVE2U LZIB/22` and save
   it as a .pln, in the folder picked on the left (or another).
@@ -374,8 +384,8 @@ The button, or Ctrl+N. A route string on the clipboard is filled in for you.
 
 ### SimBrief import
 
-The SimBrief import... button fetches the latest plan you made on SimBrief and opens it in the
-same window, placed with SimBrief's own positions (Little Navmap isn't needed), ready to save.
+**SimBrief import...** in the Create New Plan window fetches the latest plan you made on SimBrief
+into that window, placed with SimBrief's own positions (Little Navmap isn't needed), ready to save.
 The first time it asks for your SimBrief username or Pilot ID (SimBrief > Account Settings);
 Shift+click the button to change it.
 
@@ -451,7 +461,7 @@ work, and the GNS would lose the other's changes.
 
 Some plans name just their two airports, with no waypoints in between (Little Navmap can
 save them like that). They're drawn as a straight line between the two airports, with
-"direct" in the Waypts column. The airports are looked up in your addons first (an addon
+"DCT" in the Waypts column. The airports are looked up in your addons first (an addon
 can add an airport the sim doesn't have, such as a historical field, and when two addons
 share a code the one nearest the route is taken), then in Little Navmap's database if
 it's installed, then in a built-in airport list (OurAirports).
