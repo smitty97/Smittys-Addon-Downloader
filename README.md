@@ -37,7 +37,7 @@ This document can be found again in the Help ▸ Read me menu.
 
 **Updating:** when a new version is out, "Click to Update" shows at the bottom right, left of
 the version number (checked on GitHub at program start or after 12h). Click it: the new setup is
-downloaded to your installers folder and started. 
+downloaded to your installers folder and started. To look right away: Tools > Check for Update.
 Settings, remembered addons and bookmarks are kept. If the app is running, setup offers to
 close it.
 
