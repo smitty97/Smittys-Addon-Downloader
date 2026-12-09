@@ -51,7 +51,8 @@ folder for you. Updates go where the old version is.
      folder and, unless you untick it, links it into MSFS 2024's Community folder. Uninstalling removes both.
 4. If Windows says **"Windows protected your PC"**, click **More info**, then **Run anyway**.
    The setup isn't signed with a paid certificate, so SmartScreen doesn't know it yet.
-5. Settings opens on first start. See [Getting started](#getting-started).
+5. On first start the read me opens in the app (find it again in **Help > Read me**), with Settings beside it.
+   See [Getting started](#getting-started).
 
 | | |
 |---|---|
@@ -112,7 +113,8 @@ An update of an addon you already have goes straight back to its folder.
   name you can change.
 - Unless **Keep downloaded files** is on (Settings > Download folders), the unpacked folder then goes
   to the Recycle Bin, so it's moved rather than copied.
-- Right-click a finished flight plan download > **Show on map** to see it in the Flight plans window.
+- Right-click a finished flight plan download, or a scenery download with airports, > **Show on map**
+  to see it in the Flight plans window.
 
 ## Flight plans window
 
@@ -131,6 +133,13 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
 - **Search box:** matches titles, file and folder names, and airports, VORs and fixes anywhere
   on the route, not just the two ends. Several words show plans matching any of them
   (`KSEA KBFI`: plans with either); put `"words in quotes"` to find them together.
+- **Keywords** narrow the list down and combine with each other and with words:
+  `dep:KSPB` (departure), `dest:KSPB` (destination), `min:100` and `max:200` (length in nm).
+  For example `dep:KSPB min:100 max:200`. An airport can also be part of its name
+  (`dest:scappoose`); the same keyword twice means either (`dep:KSPB dep:KHIO`).
+
+![Search with keywords](screenshots/screenshot-plan-search.png)
+
 - **Folders on the left** (like the Library): pick one to see only the plans in it and its
   subfolders. *(in top level)* shows only the plans right in the flight plans folder.
 - Click a column header to sort. The columns clicked before it (up to 3) decide the order
@@ -146,6 +155,9 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
 - Rest the pointer on a line for a second to see its plan.
 - A selected plan shows its departure as a green dot, its destination red, airports it stops at
   as purple airport marks, and VORs as blue hexagons. Point at any of them to see its code.
+- Right-click a line where plans lie on top of each other > **Plans with leg AYLA – AYWO**:
+  every plan in the list that flies that leg between those two airports (either way). Select
+  them all, or pick one.
 
 ### Selecting several plans
 
@@ -204,6 +216,8 @@ Right-click a folder > **Move folder...** moves the whole folder somewhere else.
 - IFR/VFR, cruise altitude and the file name prefix are remembered for next time. The prefix
   (a tour's name, say) goes in front of the file name, so a series of plans sorts together.
 - Needs Little Navmap for fixes, VORs and airways. Without it, only airports can be placed.
+
+![A new plan from a route string](screenshots/screenshot-plan-from-route.png)
 
 ### Map menu (the Map button)
 
@@ -285,6 +299,10 @@ taken), then in Little Navmap's database if it's installed, then in a built-in a
   `"words in quotes"` to find them together.
 - Right-click an addon with airports > **Show flight plans:** the Flight plans window lists the
   plans that use any of its airports.
+- Right-click an addon with airports > **Show on map:** the Flight plans map zoomed to them, their
+  stars highlighted, with the addon picked under Addon scenery.
+
+![A scenery addon's airports on the map](screenshots/screenshot-library-map.png)
 - **Rescan** (F5) any time (after moving addons around, say). The library is also rescanned
   quietly each time the app starts; the status bar says so only if something changed.
 - The scan repairs Community links whose addon folder was moved, and says which ones.
@@ -304,7 +322,7 @@ taken), then in Little Navmap's database if it's installed, then in a built-in a
 ### Downloads
 
 - Right-click a finished download in the Downloads list to install it again, or as a new version
-  beside the old one. The list keeps the last 3 days of downloads.
+  beside the old one, or **Show in Library** to see its entry. The list keeps the last 3 days of downloads.
 - Right-click a download in progress to pause, resume or cancel it. A cancelled or failed
   download (or one paused when the app was closed) can be downloaded again from the start.
 - A finished install flashes green; errors show in red, skipped and cancelled downloads in grey.
@@ -317,6 +335,9 @@ taken), then in Little Navmap's database if it's installed, then in a built-in a
 
 - Replaced versions go to the Recycle Bin (or are zipped in place), never deleted outright.
 - **Tools > Ad blocker settings:** fine-tune or switch off the ad blocker per site.
+- **Settings > Browser > Clear site data:** a site that won't open or sign in can be started afresh. This
+  removes its cookies, cache and stored data in this browser (you sign in there again); other sites keep theirs.
+- Bookmarks show the site's larger icon (up to 64 px), so they stay sharp on the bookmarks bar.
 - **Settings > Browser > Open app links in:** links the app opens itself (SimBrief, SkyVector, Ko-fi,
   credits) go to your default browser or to this one. Links clicked on a page always stay in this browser.
 - **Help > Support the developer** opens the [Ko-fi page](https://ko-fi.com/smitty97).
