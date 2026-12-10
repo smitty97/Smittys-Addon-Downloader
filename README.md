@@ -11,7 +11,7 @@ Navmap) in one folder and shows them on a map or globe, with your aircraft on it
 is running. Search by airport, title or route, and filter by folder or type. Make a plan from
 a route string, or import your latest from SimBrief. Edit a plan, convert it to your sim's
 format, and find duplicates. Then send it to MSFS 2024, the PMS50 GTN 750, Little Navmap,
-Navigraph, SimBrief or SkyVector. Plans you download are filed into the folder for you. See
+Navigraph, NB21 Logger, SimBrief or SkyVector. Plans you download are filed into the folder for you. See
 [Flight Plan Manager](#flight-plan-manager).
 
 **[⬇ Download the latest version](../../releases/latest)** · [☕ Support it on Ko-fi](https://ko-fi.com/smitty97)
@@ -50,17 +50,23 @@ https://developer.microsoft.com/microsoft-edge/webview2/).
 
 ## Getting started
 
-1. On first start, Settings opens (find it later in: Tools > Settings). It has four tabs:
+1. On first start, Settings opens (find it later in: Tools > Settings) and walks you through its
+   four pages with Next (Back goes back); the last page's button is Save. The pages:
    - **Community folders:** choose where your addons go - straight into the Community folder
      of MSFS 2020 or 2024 (found automatically), or into one or more Addons Linker library
      folders.
    - **Download folders:** the download folder, the "Installers & tools" folder and the
      flight plans folder, and what happens to old versions and downloaded files.
    - **Browser:** home page, ad blocker, where the app's own links open, the app theme, and units
-     (nm / kt or km / kph, for flight plan distances and the cruise TAS).
-   - **MSFS:** Enable SimConnect (your aircraft on the flight plans map) and the sim
+     (nm / kt or km / kph, for flight plan distances, the cruise TAS and the aviation overlay's
+     heights: feet or metres).
+   - **Apps:** MSFS - Enable SimConnect (your aircraft on the flight plans map) and the sim
      bridge's link into MSFS 2024's Community folder (needed for Open in MSFS 2024, which
-     works with SimConnect on or off).
+     works with SimConnect on or off). NB21 Logger - where `NB21_logger.exe` is (found by
+     itself when it can be), for Open in NB21 Logger.
+
+   Leaving Addons Linker mode with no library folder, or leaving the flight plans folder empty,
+   asks first whether to continue without it (on Next, and on OK in Tools > Settings).
 2. Your addon folders are scanned, and every addon found is remembered with its folder.
    From now on, an update of one of them is installed into the same place.
 3. Sign in to your addon's download site in the browser and download as usual.
@@ -154,6 +160,12 @@ Library menu: every remembered addon, its version and folder.
   files are skipped. Search finds addons by these too, e.g. KSEA.
 - An ICAO in red: another addon adds the same airport at the same place (two sceneries of
   it). Hover it to see which. "Only show problems" includes these.
+- **Show unlinked** (Addons Linker mode only, ticked at first): untick it to hide the addons that
+  aren't linked into Community, so the list shows what's active in the sim.
+- **SimObjects:** how many aircraft, helicopters, boats, vehicles and other objects the addon has
+  (each folder in its SimObjects folder). Hover it for their names. The line at the top adds
+  them up for the whole library, and in Addons Linker mode also says how many are active
+  (linked into Community, or installed in it).
 - **Search:** several words find entries with any of them, so a list of codes works; put
   "words in quotes" to find them together.
 - Right-click an addon with airports > **Show flight plans:** the Flight plans window lists the
@@ -258,7 +270,8 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
 - **Stops** counts the airports between departure and destination.
 - **Dist** is the plan's length, in nm or km (Settings > Browser > Units).
 - **HH:MM:** the time for the plan's length at the **Cruise TAS** typed in the box at the top (kt
-  or kph, remembered), in still air. Empty until a TAS is typed.
+  or kph, remembered), in still air. Empty until a TAS is typed. A SimBrief import fills the
+  box with that plan's cruise TAS.
 
 ### On the map
 
@@ -305,14 +318,16 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   drag them onto a folder on the left.
 - **Open in...:** a small window. At the top, pick Full plan or one leg (a plan with stops at
   other airports: KSPB > KEUG > KHIO offers Full plan, KSPB > KEUG and KEUG > KHIO). Then
-  tick where it goes - the ticks are remembered for next time - and click Open:
+  tick where it goes - the ticks are remembered for next time - and click Open (Clear
+  checkboxes unticks them all):
 
   | Target | What it does |
   |---|---|
-  | MSFS 2024 | Loads the plan into the sim: the aircraft's GPS / FMS, the EFB and ATC (see [Sending a plan to MSFS 2024](#sending-a-plan-to-msfs-2024) below). Needs a .pln and a flight loaded. |
-  | PMS50 GTN 750 | Puts the plan in the GTN's own plan file (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). |
   | Little Navmap | Opens the file (found automatically; if not, you're asked where `littlenavmap.exe` is). For a .pln / .lnmpln pair, pick which. |
+  | MSFS 2024 | Loads the plan into the sim: the aircraft's GPS / FMS, the EFB and ATC (see [Sending a plan to MSFS 2024](#sending-a-plan-to-msfs-2024) below). Needs a .pln and a flight loaded. |
   | Navigraph Charts | Makes a flight in Navigraph Charts from the route. |
+  | NB21 Logger | Makes the plan the soaring task NB21 Logger logs your flight against (scored in the IGC file). Starts the logger if it isn't running (found automatically; if not, you're asked where `NB21_logger.exe` is, or set it in Settings > Apps). Needs a .pln. Get NB21 Logger from [xp-soaring.github.io/logging](https://xp-soaring.github.io/logging/index.html). |
+  | PMS50 GTN 750 | Puts the plan in the GTN's own plan file (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). |
   | SimBrief | Opens SimBrief's planner (web browser) with the airports and route filled in. |
   | SkyVector | Opens skyvector.com (web browser) with the route drawn on its chart. |
 
@@ -355,12 +370,17 @@ The button, or Ctrl+N. A route string on the clipboard is filled in for you, or 
 
 - Paste a route string such as `EGKB/21 KONAN CIV SPA ... BEGLA KUVEX KUVE2U LZIB/22` and save
   it as a .pln, in the folder picked on the left (or another).
+- **Save in** lists the flight plans folder and the last 10 folders you saved plans in.
+  **Browse...** picks any other folder.
 - Each name is placed with Little Navmap's navigation database (Navigraph's if you have it).
   A name found in several places is taken nearest the point before it. Airways are filled in
   with every fix along them.
 - Runways, SID and STAR are written by name for the sim to build. The plan is written for the
   simulator chosen in Settings (MSFS 2020 or 2024).
-- The window lists every point it placed, and anything it couldn't find (left out). The map
+- The window lists every point it placed, and anything it couldn't find (left out), with what
+  to try: an airport from an addon scenery may need downloading, installing or enabling / linking
+  (then Load Scenery Library in Little Navmap); fixes and airways need Little Navmap's navigation
+  data up to date. The map
   beside the list shows the route as you type, zoomed to fit it, with the same map style,
   overlay, projection, line colors and radar as the Flight plans map. Point at a row, or
   select rows, to ring those points on the map.
@@ -375,6 +395,9 @@ The button, or Ctrl+N. A route string on the clipboard is filled in for you, or 
   Route (the named points in between, "via BTG UBG"). Clicking either makes the name follow
   the route again after it was typed. So does a change of departure or destination (Invert
   too), even for a plan being edited.
+- **Don't Save, Open in...:** sends the plan as it is to Open in... (see [Flight Plan Manager](#flight-plan-manager)): MSFS 2024,
+  SimBrief, the GTN, NB21 Logger and the rest, without saving it to your plans folder. A temporary .pln is
+  used, and the window stays open, so you can change the route and send it again, or save it.
 - IFR/VFR, cruise altitude, the name choices and the file name prefix are remembered for next
   time. The prefix (a tour's name, say) goes in front of the file name, so a series of plans
   sorts together.
@@ -396,7 +419,8 @@ The Map button.
 - **Map style:** OpenStreetMap, OpenTopoMap, Esri and Stadia need no key. CARTO, Thunderforest
   and MapTiler need a free API key (Map > API keys). Until a CARTO key is entered, the map
   shows Esri Topographic.
-- **openAIP aviation overlay:** airspaces and airports (free key).
+- **openAIP aviation overlay:** airspaces and airports (free key). Heights and runway lengths
+  on its labels are in feet with Settings > Browser > Units on nm / kt (openAIP gives metres).
 - **Weather radar** (RainViewer): rain and snow from weather radars over the map, the newest
   picture, looked for again every 10 minutes. The opacity slider under it sets how strong
   it shows (0% = not seen, 100% = solid). No key needed; free for personal use. Sharp up
@@ -424,7 +448,7 @@ at the right end of the top bar moves the map to it. Without the sim, or at its 
 the plane is hidden and the button is greyed out. A sim that restarts is found again by
 itself.
 
-Settings > MSFS > "Enable SimConnect" turns this off: no plane, no Center on, and the app
+Settings > Apps > MSFS > "Enable SimConnect" turns this off: no plane, no Center on, and the app
 doesn't connect to the sim. Open in MSFS 2024 isn't affected (it uses the sim bridge).
 
 ### Sending a plan to MSFS 2024
@@ -434,7 +458,7 @@ and ATC, in MSFS 2024 with a flight loaded. The sim only takes plans this way fr
 itself, so it uses the "sim bridge": a small package (`smitty-addondownloader-simbridge`)
 that setup puts in the program's folder and links into the 2024 Community
 folder. The sim loads it when it starts. It runs in the background of the EFB with nothing
-on screen, and only talks to this app on this PC (localhost port 48713). Settings > MSFS >
+on screen, and only talks to this app on this PC (localhost port 48713). Settings > Apps > MSFS >
 "Link the sim bridge" shows whether it's linked; untick it to remove the link (the package
 stays in the program's folder), tick it to link it again. Open in... > MSFS 2024
 offers to link it when it isn't.
