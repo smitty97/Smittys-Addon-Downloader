@@ -1,6 +1,6 @@
 ![Smitty's Addon Downloader & Flight Plan Manager](screenshots/splash2.png)
 
-﻿# Smitty's Addon Downloader & Flight Plan Manager
+# Smitty's Addon Downloader & Flight Plan Manager
 
 A web browser for Microsoft Flight Simulator 2020 and 2024 addons. Download an addon from
 flightsim.to, Hangar Addons or any other site, and it is unpacked and installed into the
