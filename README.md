@@ -1,6 +1,6 @@
 ![Smitty's Addon Downloader & Flight Plan Manager](screenshots/splash2.png)
 
-# Smitty's Addon Downloader & Flight Plan Manager
+﻿# Smitty's Addon Downloader & Flight Plan Manager
 
 A web browser for Microsoft Flight Simulator 2020 and 2024 addons. Download an addon from
 flightsim.to, Hangar Addons or any other site, and it is unpacked and installed into the
@@ -127,7 +127,11 @@ An update of an addon you already have goes straight back to its folder.
 #### Flight plans
 
 - A .pln or .lnmpln (Little Navmap) file is moved into the "Flight plans" folder (set in
-  Settings > Download folders). Nothing else.
+  Settings > Download folders), and remembered in the Library (Kind: Flight plan) with its link.
+  Hovering that link again shows it in green with where the plan is now, even after it was
+  moved or renamed in the Flight plans window (or elsewhere in the flight plans folder).
+- Right-click that link on the page, or the plan's Library entry, > **Show on map** (the plan
+  selected in the Flight plans window) or **Show in Library**.
 - A download with flight plans inside (a tour with its plans and a PDF, say): you're asked
   whether to copy that folder into the flight plans folder or one of its subfolders, under
   a name you can change.
@@ -159,9 +163,13 @@ Library menu: every remembered addon, its version and folder.
   (in the background) and again after an update. World-wide packs with hundreds of scenery
   files are skipped. Search finds addons by these too, e.g. KSEA.
 - An ICAO in red: another addon adds the same airport at the same place (two sceneries of
-  it). Hover it to see which. "Only show problems" includes these.
-- **Show unlinked** (Addons Linker mode only, ticked at first): untick it to hide the addons that
-  aren't linked into Community, so the list shows what's active in the sim.
+  it). Hover it to see which. "Only show problems" (Filter) includes these.
+- **Filter** (the funnel button beside the search box; pressed while something is filtered out):
+  - **Kind:** tick the kinds to list (Addon, Installer, Archive, File, Flight plan). All are ticked at first.
+  - **Show unlinked addons** (Addons Linker mode only, ticked at first): untick it to hide the
+    addons that aren't linked into Community, so the list shows what's active in the sim.
+  - **Only show problems:** missing folders, duplicates, and airports another addon adds too.
+  - **Clear** ticks everything again.
 - **Linked** (Addons Linker mode): tick or untick to link an addon into Community or remove its
   link. An addon installed in a Community folder itself shows a greyed tick: it's active, with
   no link to change.
@@ -180,7 +188,9 @@ Library menu: every remembered addon, its version and folder.
 
 - **Rescan** any time (after moving addons around, say). The library is also rescanned quietly
   each time the app starts; the status bar says so only if something changed. In the Community
-  folder only what's right there (each addon or link) is looked at, never inside.
+  folder only what's right there (each addon or link) is looked at, never inside. Downloaded
+  flight plans moved outside the app (in Explorer, say) are found again in the flight plans
+  folder, by their contents.
 - The scan repairs Community links whose addon folder was moved, and says which ones.
 - An addon folder found in more than one place shows as "Duplicate" (hover it to see where).
   Its link is never repaired, since there's no telling which copy is the right one.
@@ -502,7 +512,9 @@ it's installed, then in a built-in airport list (OurAirports).
   version beside the old one, or **Show in Library** to see its entry. The list keeps the
   last 3 days of downloads.
 - Right-click a download link on a page > **Download as a new version (keep the installed
-  one)**: installs it beside the version you have instead of replacing it.
+  one)**: installs it beside the version you have instead of replacing it. A link to something
+  you already have also offers **Show in Library**, and **Show on map** for a flight plan or a
+  scenery with airports.
 - Right-click a download in progress to pause, resume or cancel it. A cancelled or failed
   download (or one paused when the app was closed) can be downloaded again from the start.
 - A finished install flashes green; errors show in red, skipped and cancelled downloads in
