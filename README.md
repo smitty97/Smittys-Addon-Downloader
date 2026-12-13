@@ -162,6 +162,9 @@ Library menu: every remembered addon, its version and folder.
   it). Hover it to see which. "Only show problems" includes these.
 - **Show unlinked** (Addons Linker mode only, ticked at first): untick it to hide the addons that
   aren't linked into Community, so the list shows what's active in the sim.
+- **Linked** (Addons Linker mode): tick or untick to link an addon into Community or remove its
+  link. An addon installed in a Community folder itself shows a greyed tick: it's active, with
+  no link to change.
 - **SimObjects:** how many aircraft, helicopters, boats, vehicles and other objects the addon has
   (each folder in its SimObjects folder). Hover it for their names. The line at the top adds
   them up for the whole library, and in Addons Linker mode also says how many are active
@@ -176,7 +179,8 @@ Library menu: every remembered addon, its version and folder.
   ![A scenery addon's airports on the map](screenshots/screenshot-library-map.png)
 
 - **Rescan** any time (after moving addons around, say). The library is also rescanned quietly
-  each time the app starts; the status bar says so only if something changed.
+  each time the app starts; the status bar says so only if something changed. In the Community
+  folder only what's right there (each addon or link) is looked at, never inside.
 - The scan repairs Community links whose addon folder was moved, and says which ones.
 - An addon folder found in more than one place shows as "Duplicate" (hover it to see where).
   Its link is never repaired, since there's no telling which copy is the right one.
@@ -207,9 +211,8 @@ page you're on. Tools > Browser extension shows the steps and opens the extensio
 
 - **Chrome or Edge:** open `chrome://extensions` (Edge: `edge://extensions`), turn on Developer
   mode switch, click Load unpacked and pick that folder. Keep the folder where it is.
-- **Firefox:** only extensions signed by Mozilla stay. Until this one is on addons.mozilla.org,
-  load it until Firefox closes: `about:debugging` > This Firefox > Load Temporary Add-on, and
-  pick `manifest.json` in that folder.
+- **Firefox:** install it from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/addon-downloader-link/)
+  (Add to Firefox).
 
 The first time, the browser asks to open Addon Downloader: tick Always allow. The extension
 sends nothing anywhere else.
@@ -302,7 +305,7 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   one leg). A leg in the same folder wins; elsewhere the chain only goes on when exactly one
   plan fits.
 - **Rename...** (or F2): renames the plan's file, and its .lnmpln with it.
-- **Edit plan...:** opens the plan in the [Create New Plan](#create-new-plan)
+- **Edit plan...:** opens the plan in the [Create/Import](#createimport)
   window, its route placed again (its own user points as positions), with its type, altitude,
   folder and file name.
   - Saved under the same name with a changed route, it asks: update the plan (the old version
@@ -363,7 +366,7 @@ start unticked. Click an addon to highlight its stars, double-click to go there.
 Show in addon library or Show on map. The divider between folders and Addon scenery can be
 dragged.
 
-### Create New Plan
+### Create/Import
 
 The button, or Ctrl+N. A route string on the clipboard is filled in for you, or click
 **SimBrief import...** in the window for your latest SimBrief plan.
@@ -407,7 +410,7 @@ The button, or Ctrl+N. A route string on the clipboard is filled in for you, or 
 
 ### SimBrief import
 
-**SimBrief import...** in the Create New Plan window fetches the latest plan you made on SimBrief
+**SimBrief import...** in the Create/Import window fetches the latest plan you made on SimBrief
 into that window, placed with SimBrief's own positions (Little Navmap isn't needed), ready to save.
 The first time it asks for your SimBrief username or Pilot ID (SimBrief > Account Settings);
 Shift+click the button to change it.
