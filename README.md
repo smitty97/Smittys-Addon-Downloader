@@ -72,7 +72,7 @@ https://developer.microsoft.com/microsoft-edge/webview2/).
    From now on, an update of one of them is installed into the same place.
 3. Sign in to your addon's download site in the browser and download as usual.
    The example bookmarks for flightsim.to and Hangar Addons go straight to your downloads
-   that have updates.
+   that have updates; a third one opens Discord, where many addons and liveries are shared.
 
 A new addon opens a small window asking where to put it (a suggestion is filled in).
 An update of an addon you already have goes straight back to its folder.
