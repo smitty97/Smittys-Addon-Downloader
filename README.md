@@ -75,6 +75,8 @@ https://developer.microsoft.com/microsoft-edge/webview2/).
 
 A new addon opens a small window asking where to put it (a suggestion is filled in).
 An update of an addon you already have goes straight back to its folder.
+It's recognised by the addon folder inside the download, so a page or Discord channel offering
+several files (an aircraft and its livery pack, say) keeps them apart.
 
 
 ## Addon Downloader & Library
@@ -195,6 +197,9 @@ Library menu: every remembered addon, its version and folder.
 - An addon folder found in more than one place shows as "Duplicate" (hover it to see where).
   Its link is never repaired, since there's no telling which copy is the right one.
 - Moving addons to another folder from the Library also updates their Community links.
+- Right-click an entry > **Paste link onto this entry:** copy an addon's page or download link
+  first; the entry gets that link (asks before replacing one it has), so the addon's link shows
+  green and its updates install in place.
 - Right-click an entry > **Rename...** renames its folder on disk (an entry with several folders
   lists them). A Community link to it is pointed at the new name and renamed with it, since
   the sim knows an addon by that name. Beware: a renamed addon might not be swapped out for
