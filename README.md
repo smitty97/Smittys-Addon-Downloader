@@ -60,7 +60,8 @@ https://developer.microsoft.com/microsoft-edge/webview2/).
      flight plans folder, and what happens to old versions and downloaded files.
    - **Browser:** home page, ad blocker, where the app's own links open, the app theme, and units
      (nm / kt or km / kph, for flight plan distances, the cruise TAS and the aviation overlay's
-     heights: feet or metres).
+     heights: feet or metres), and the list text size (Normal to Largest: the Library, the Flight
+     plans list and folders, and the download lists).
    - **Apps:** MSFS - Enable SimConnect (your aircraft on the flight plans map) and the sim
      bridge's link into MSFS 2024's Community folder (needed for Open in MSFS 2024, which
      works with SimConnect on or off). NB21 Logger - where `NB21_logger.exe` is (found by
@@ -331,6 +332,9 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   - A plan in another format (MSFS 2020 or 2024, FSX/P3D, Little Navmap) says so at the bottom.
     Edit plan, then Save, asks: convert it (a Little Navmap plan gets a .pln beside its
     .lnmpln) or save it as a new plan and keep this one.
+- **Create plan KSEA > KPDX...:** right-click a line on the map, on a plan with stops at other
+  airports: that leg as a new plan, in the [Create/Import](#createimport) window, with the
+  plan's type and altitude, in its folder.
 - **Delete** (or the Del key): moves the selected plans to the Recycle Bin, with Little Navmap's
   .lnmpln beside them (after asking).
 - **Move to:** move the selected plans into another subfolder (or any folder). You can also
@@ -343,15 +347,17 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   | Target | What it does |
   |---|---|
   | Little Navmap | Opens the file (found automatically; if not, you're asked where `littlenavmap.exe` is). For a .pln / .lnmpln pair, pick which. |
-  | MSFS 2024 | Loads the plan into the sim: the aircraft's GPS / FMS, the EFB and ATC (see [Sending a plan to MSFS 2024](#sending-a-plan-to-msfs-2024) below). Needs a .pln and a flight loaded. |
+  | MSFS 2024 | Loads the plan into the sim: the aircraft's GPS / FMS, the EFB and ATC (see [Sending a plan to MSFS 2024](#sending-a-plan-to-msfs-2024) below). Needs a flight loaded. |
   | Navigraph Charts | Makes a flight in Navigraph Charts from the route. |
-  | NB21 Logger | Makes the plan the soaring task NB21 Logger logs your flight against (scored in the IGC file). Starts the logger if it isn't running (found automatically; if not, you're asked where `NB21_logger.exe` is, or set it in Settings > Apps). Needs a .pln. Get NB21 Logger from [xp-soaring.github.io/logging](https://xp-soaring.github.io/logging/index.html). |
+  | NB21 Logger | Makes the plan the soaring task NB21 Logger logs your flight against (scored in the IGC file). Starts the logger if it isn't running (found automatically; if not, you're asked where `NB21_logger.exe` is, or set it in Settings > Apps). Get NB21 Logger from [xp-soaring.github.io/logging](https://xp-soaring.github.io/logging/index.html). |
   | PMS50 GTN 750 | Puts the plan in the GTN's own plan file (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). |
   | SimBrief | Opens SimBrief's planner (web browser) with the airports and route filled in. |
   | SkyVector | Opens skyvector.com (web browser) with the route drawn on its chart. |
 
-  A place that can't take the plan is greyed out with the reason, such as (not installed)
-  or (needs a .pln). A leg sent to the sim, the GTN or Little Navmap is written as a .pln
+  A place that can't take the plan is greyed out with the reason, such as (not installed).
+  A Little Navmap plan without a .pln beside it is converted to a .pln on the way to MSFS 2024,
+  NB21 Logger and the GTN, which read only that (with its own positions; the file isn't
+  changed). A leg sent to the sim, the GTN or Little Navmap is written as a .pln
   of its own. SimBrief, SkyVector and Navigraph get the route as airport, navaid and fix
   names, so waypoints you made yourself in a planner are left out. SimBrief and SkyVector
   open in your default browser, or in this one (Settings > Browser > Open app links in).
