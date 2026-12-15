@@ -334,7 +334,8 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
     .lnmpln) or save it as a new plan and keep this one.
 - **Create plan KSEA > KPDX...:** right-click a line on the map, on a plan with stops at other
   airports: that leg as a new plan, in the [Create/Import](#createimport) window, with the
-  plan's type and altitude, in its folder.
+  plan's type and altitude, in its folder. **Include Next Stop in Plan** (at the top of that
+  window) adds the plan's next leg, so the stop is kept; click again for the one after.
 - **Delete** (or the Del key): moves the selected plans to the Recycle Bin, with Little Navmap's
   .lnmpln beside them (after asking).
 - **Move to:** move the selected plans into another subfolder (or any folder). You can also
