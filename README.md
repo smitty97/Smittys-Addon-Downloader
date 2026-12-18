@@ -9,9 +9,9 @@ right folder for you. Updates go where the old version is.
 The Flight Plan Manager keeps all your flight plans (MSFS 2020 and 2024, FSX/P3D and Little
 Navmap) in one folder and shows them on a map or globe, with your aircraft on it while the sim
 is running. Search by airport, title or route, and filter by folder or type. Make a plan from
-a route string, or import your latest from SimBrief. Edit a plan, convert it to your sim's
+a route string, or import one from SimBrief or Raven (SayIntentions.AI). Edit a plan, convert it to your sim's
 format, and find duplicates. Then send it to MSFS 2024, the PMS50 GTN 750, Little Navmap,
-Navigraph, NB21 Logger, SimBrief or SkyVector. Plans you download are filed into the folder for you. See
+Navigraph, NB21 Logger, SimBrief, Raven or SkyVector. Plans you download are filed into the folder for you. See
 [Flight Plan Manager](#flight-plan-manager).
 
 **[⬇ Download the latest version](../../releases/latest)** · [☕ Support it on Ko-fi](https://ko-fi.com/smitty97)
@@ -143,6 +143,14 @@ several files (an aircraft and its livery pack, say) keeps them apart.
   then goes to the Recycle Bin - so it's moved rather than copied.
 - Right-click a finished flight plan download, or a scenery download with airports, > Show on
   map to see it in the Flight plans window.
+
+#### A file you already downloaded
+
+A .zip, .7z or .rar (or a flight plan) already on your PC is installed the same way:
+
+- Drag it onto the app's window.
+- Or right-click it in Explorer > **Install with Addon Downloader** (Windows 11: Show more
+  options), or **Open with > Addon Downloader**.
 
 
 ### Addons Linker mode
@@ -352,7 +360,8 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   | Navigraph Charts | Makes a flight in Navigraph Charts from the route. |
   | NB21 Logger | Makes the plan the soaring task NB21 Logger logs your flight against (scored in the IGC file). Starts the logger if it isn't running (found automatically; if not, you're asked where `NB21_logger.exe` is, or set it in Settings > Apps). Get NB21 Logger from [xp-soaring.github.io/logging](https://xp-soaring.github.io/logging/index.html). |
   | PMS50 GTN 750 | Puts the plan in the GTN's own plan file (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). |
-  | SimBrief | Opens SimBrief's planner (web browser) with the airports and route filled in. |
+  | Raven | Puts the plan in Raven's Preflight (SayIntentions.AI), with its aircraft, altitude and alternate. Testers only for now (see [Raven import](#raven-import)). |
+  | SimBrief | Opens SimBrief's planner (web browser) with the airports, route, aircraft type and altitude filled in. |
   | SkyVector | Opens skyvector.com (web browser) with the route drawn on its chart. |
 
   A place that can't take the plan is greyed out with the reason, such as (not installed).
@@ -427,16 +436,27 @@ The button, or Ctrl+N. A route string on the clipboard is filled in for you, or 
 - IFR/VFR, cruise altitude, the name choices and the file name prefix are remembered for next
   time. The prefix (a tour's name, say) goes in front of the file name, so a series of plans
   sorts together.
+- **Tags...** the plan's extra details (aircraft, airline, callsign, alternate...), kept in its
+  description as `aircraft_icao:B36T airline:DAL`. Imports fill them in; click an empty tag cell
+  for the usual ones. The luggage tag beside the button is yellow when the plan has tags.
 - Needs Little Navmap for fixes, VORs and airways. Without it, only airports can be placed.
 
 ![A new plan from a route string](screenshots/screenshot-plan-from-route.png)
 
 ### SimBrief import
 
-**SimBrief import...** in the Create/Import window fetches the latest plan you made on SimBrief
-into that window, placed with SimBrief's own positions (Little Navmap isn't needed), ready to save.
-The first time it asks for your SimBrief username or Pilot ID (SimBrief > Account Settings);
-Shift+click the button to change it.
+**SimBrief import...** in the Create/Import window lists your SimBrief plans: the latest OFP on
+top, then your Dispatch History. Pick one and it's placed with SimBrief's own positions (Little
+Navmap isn't needed), ready to save. Exists ticks the plans you already have.
+
+- Sign in once at Settings > Apps > SimBrief > **Sign in...** (in the app's browser) for the
+  Dispatch History. Not signed in, you get only the latest plan, by your username or Pilot ID.
+
+### Raven import
+
+SayIntentions.AI's Raven: experimental, testers only for now. Turn it on and Connect at
+Settings > SayIntentions.AI. **Raven import...** in Create/Import lists the routes in Raven
+Cloud now (Preflight, Active, Filed), then your logbook flights.
 
 ### Map menu
 
@@ -585,6 +605,7 @@ it's installed, then in a built-in airport list (OurAirports).
 |---|---|
 | `HKEY_CURRENT_USER\Software\AddonDownloader` | window sizes and positions, the Library and Flight plans columns, whether the folder trees show, and where the flight plans map was left |
 | `HKEY_CURRENT_USER\Software\Classes\addondownloader` | the `addondownloader://` links |
+| `HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.zip` (.7z, .rar), `AddonDownloader.Archive` | Explorer's Install with / Open with Addon Downloader |
 
 ### Backup and uninstall
 
@@ -593,7 +614,8 @@ folder as `<username>-addonsdownloader-data-<date>-<time>.zip`, to send along wh
 a problem. The zip leaves out your map API keys and the .bak copies.
 
 Uninstalling never touches your installed addons. It removes the program, the ad blocker,
-the sim bridge and its link, the browser extension's folder and the `addondownloader://` links
+the sim bridge and its link, the browser extension's folder, the `addondownloader://` links
+and the Explorer menu entries
 (remove the extension from your browser yourself). It asks whether to keep your settings,
 remembered addons and browser sign-ins for a later reinstall: keep them, and
 `%AppData%\AddonDownloader` and the browser profile (`WebView2\`) stay; otherwise both go.
