@@ -121,7 +121,9 @@ several files (an aircraft and its livery pack, say) keeps them apart.
 #### Installers and tools
 
 - An archive with no addon in it is unpacked into the "Installers & tools" folder (set in
-  Settings > Download folders) without asking.
+  Settings > Download folders) without asking. An update goes where the last version is.
+- If the Library only has an imported folder for it and the tool isn't found there, you're asked
+  where to put it, with that folder filled in.
 - If there's an installer inside (.msi / .exe), you're asked whether to run it.
 - Installers downloaded on their own are saved there too, and you're asked whether to
   run them.
@@ -311,12 +313,14 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   every plan in the list that flies that leg between those two airports (either way). Select
   them all, or pick one by name.
 - A selected plan shows its departure as a green dot, its destination red, airports it
-  stops at as purple airport marks, and VORs as blue hexagons. Point at any of them to see
-  its code.
+  stops at as purple airport marks, VORs as blue hexagons, and named GPS waypoints (five
+  letters, such as KONAN) as small purple triangles. Point at any of them to see its code.
 
 ### Selecting several plans
 
 - Ctrl+click or Shift+click in the list, or Ctrl+click on the map.
+- Ctrl+right-click adds a plan and opens the menu, so you can Select chain, then Ctrl+right-click
+  another plan > Select chains to add its chain too.
 - Hold Shift and drag a box on the map (blue): every line through it is selected.
 - Hold Ctrl+Shift and drag (green box): only the lines wholly inside it are selected.
 - Right-click > Zoom map to plans: zooms the map to all of them.
@@ -343,7 +347,8 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
 - **Create plan KSEA > KPDX...:** right-click a line on the map, on a plan with stops at other
   airports: that leg as a new plan, in the [Create/Import](#createimport) window, with the
   plan's type and altitude, in its folder. **Include Next Stop in Plan** (at the top of that
-  window) adds the plan's next leg, so the stop is kept; click again for the one after.
+  window) adds the plan's next leg, so the stop is kept; click again for the one after. See
+  [Splitting and joining plans](#splitting-and-joining-plans).
 - **Delete** (or the Del key): moves the selected plans to the Recycle Bin, with Little Navmap's
   .lnmpln beside them (after asking).
 - **Move to:** move the selected plans into another subfolder (or any folder). You can also
@@ -360,7 +365,7 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   | Navigraph Charts | Makes a flight in Navigraph Charts from the route. |
   | NB21 Logger | Makes the plan the soaring task NB21 Logger logs your flight against (scored in the IGC file). Starts the logger if it isn't running (found automatically; if not, you're asked where `NB21_logger.exe` is, or set it in Settings > Apps). Get NB21 Logger from [xp-soaring.github.io/logging](https://xp-soaring.github.io/logging/index.html). |
   | PMS50 GTN 750 | Puts the plan in the GTN's own plan file (`pms50-instrument-gtn750\fpl\gtn750\fpl.pln`). |
-  | Raven | Puts the plan in Raven's Preflight (SayIntentions.AI), with its aircraft, altitude and alternate. Testers only for now (see [Raven import](#raven-import)). |
+  | Raven | Puts the plan in Raven's Preflight (SayIntentions.AI), with its aircraft, altitude and alternate (connect first: see [Raven import](#raven-import)). |
   | SimBrief | Opens SimBrief's planner (web browser) with the airports, route, aircraft type and altitude filled in. |
   | SkyVector | Opens skyvector.com (web browser) with the route drawn on its chart. |
 
@@ -380,6 +385,9 @@ then lets you pick which file Little Navmap opens, and moving the plan takes bot
   `EGKB/21 KONAN CIV SPA ... BEGLA KUVE2U LZIB/22`.
   Runways, SID, airways and STAR as the plan has them. A STAR's entry fix is included only
   when the plan lists it. A plan with stops offers the full plan and then each leg.
+- **Merge...** (several selected, after Select chain, say): one plan with every point of them, in
+  chain order, opened in Create/Import to save. Warns where they don't connect. See
+  [Splitting and joining plans](#splitting-and-joining-plans).
 - **Folder color:** the color of that folder's lines.
 - **Show in Explorer** and **Copy file path** (several selected: all their paths).
 
@@ -454,9 +462,28 @@ Navmap isn't needed), ready to save. Exists ticks the plans you already have.
 
 ### Raven import
 
-SayIntentions.AI's Raven: experimental, testers only for now. Turn it on and Connect at
+SayIntentions.AI's Raven. Turn it on and Connect at
 Settings > SayIntentions.AI. **Raven import...** in Create/Import lists the routes in Raven
 Cloud now (Preflight, Active, Filed), then your logbook flights.
+
+### Splitting and joining plans
+
+For group flight organisers turning one route into a series of legs, or the other way round.
+
+- **Split a long plan:** right-click a line between two stops > **Create plan KSEA > KPDX...**
+  makes that leg its own plan. **Include Next Stop in Plan** stretches it to the next stop, for
+  legs of two stops or more; the distance and estimated time (at the Cruise TAS) at the bottom
+  update with each stop added, to size the legs. Save each, a prefix (the event's name) keeps
+  them together.
+- **Join legs:** select one leg, right-click > **Select chain** finds the rest of the tour
+  (Ctrl+right-click another plan > Select chains to add more). Then **Merge...** makes one
+  plan with every point, in order. Gaps between legs are listed first.
+
+### One leg at a time
+
+SimBrief, Navigraph, SkyVector and most EFBs plan one flight: one departure, one destination.
+A plan with stops (KSPB > KEUG > KHIO) can't go to them whole, so Open in... offers each leg
+(KSPB > KEUG, KEUG > KHIO) to send on its own; Create plan from leg saves one as a plan.
 
 ### Map menu
 
